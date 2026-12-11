@@ -1,0 +1,404 @@
+/* ==========================================================================
+   REPOSITORY & DATA TABLE STYLES
+   ========================================================================== */
+
+/* Search & Filter Toolbar Container */
+.repository-toolbar-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Search Bar Component */
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--slate-400);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 2.75rem 0.75rem 2.85rem;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--slate-900);
+  transition: all 0.15s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  background: var(--white);
+  border-color: var(--gov-blue-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.search-input::placeholder {
+  color: var(--slate-400);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.75rem;
+  padding: 0.35rem;
+  color: var(--slate-400);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear-btn:hover {
+  background: var(--slate-200);
+  color: var(--slate-700);
+}
+
+/* Filter Controls Row */
+.filter-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--slate-100);
+  padding-top: 1rem;
+}
+
+.filter-groups {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.filter-label-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.25rem;
+}
+
+/* Status Filter Segmented Buttons */
+.status-pill-group {
+  display: flex;
+  align-items: center;
+  background: var(--slate-100);
+  padding: 0.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-200);
+}
+
+.status-pill-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-600);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-pill-btn:hover {
+  color: var(--slate-900);
+}
+
+.status-pill-btn.active {
+  background: var(--white);
+  color: var(--gov-navy-950);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Select Dropdowns */
+.filter-select {
+  padding: 0.45rem 2rem 0.45rem 0.85rem;
+  background-color: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--gov-blue-500);
+}
+
+.reset-filters-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-500);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+}
+
+.reset-filters-btn:hover {
+  background: var(--slate-100);
+  color: var(--status-noncompliant-dot);
+}
+
+/* Results Count & Active Tags */
+.results-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding: 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--slate-500);
+}
+
+.results-count-bold {
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+/* Repository Table */
+.table-container {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.responsive-table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.scan-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.scan-table th {
+  background: var(--slate-50);
+  color: var(--slate-600);
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--slate-200);
+  white-space: nowrap;
+}
+
+.scan-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--slate-100);
+  color: var(--slate-700);
+  vertical-align: middle;
+}
+
+.scan-table tr:hover td {
+  background-color: #f8fafc;
+}
+
+.table-scan-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gov-blue-600);
+  background: var(--gov-blue-50);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gov-blue-100);
+  display: inline-block;
+}
+
+.table-product-name {
+  font-weight: 700;
+  color: var(--slate-900);
+  display: block;
+}
+
+.table-product-cat {
+  font-size: 0.72rem;
+  color: var(--slate-400);
+  margin-top: 0.15rem;
+}
+
+.table-mfg {
+  font-weight: 500;
+  color: var(--slate-700);
+}
+
+.table-date {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+}
+
+/* Mini Score Pills (Passed, Failed, Warnings) */
+.checks-summary-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.check-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.check-mini-pill.pass {
+  background: var(--status-compliant-bg);
+  color: var(--status-compliant-text);
+  border: 1px solid var(--status-compliant-border);
+}
+
+.check-mini-pill.fail {
+  background: var(--status-noncompliant-bg);
+  color: var(--status-noncompliant-text);
+  border: 1px solid var(--status-noncompliant-border);
+}
+
+.check-mini-pill.warn {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border: 1px solid var(--status-warning-border);
+}
+
+/* Compliance Status Badge Component */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-badge.compliant {
+  background: var(--status-compliant-bg);
+  color: var(--status-compliant-text);
+  border: 1px solid var(--status-compliant-border);
+}
+.status-badge.compliant .status-badge-dot {
+  background: var(--status-compliant-dot);
+}
+
+.status-badge.non-compliant {
+  background: var(--status-noncompliant-bg);
+  color: var(--status-noncompliant-text);
+  border: 1px solid var(--status-noncompliant-border);
+}
+.status-badge.non-compliant .status-badge-dot {
+  background: var(--status-noncompliant-dot);
+}
+
+.status-badge.needs-review {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border: 1px solid var(--status-warning-border);
+}
+.status-badge.needs-review .status-badge-dot {
+  background: var(--status-warning-dot);
+}
+
+/* Inspect Action Button */
+.btn-inspect {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-800);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn-inspect:hover {
+  background: var(--gov-blue-600);
+  border-color: var(--gov-blue-600);
+  color: var(--white);
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+}
+
+/* Empty Search Results State */
+.empty-state-box {
+  padding: 3.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--slate-100);
+  color: var(--slate-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--slate-800);
+}
+
+.empty-state-text {
+  font-size: 0.85rem;
+  color: var(--slate-500);
+  max-width: 420px;
+  margin-top: 0.35rem;
+}
